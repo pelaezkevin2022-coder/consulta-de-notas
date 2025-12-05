@@ -1,0 +1,565 @@
+/* ------------------ ESTILOS GENERALES ------------------ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+/* ------------------ HEADER ------------------ */
+
+header {
+    background: #003366;
+    color: #fff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: #fff;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: opacity .2s;
+}
+
+nav a:hover {
+    opacity: 0.7;
+}
+
+
+/* ------------------ CARRUSEL ------------------ */
+
+.carousel {
+    position: relative;
+    max-width: 900px;
+    margin: 40px auto;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-container {
+    display: flex;
+    width: 400%;
+    transition: transform 0.5s ease;
+}
+
+.slide {
+    width: 100%;
+    padding: 60px;
+    font-size: 1.5rem;
+    text-align: center;
+    background: #fafafa;
+}
+
+
+/* Botones del carrusel */
+
+.prev,
+.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #003366;
+    color: white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    transition: background .3s;
+}
+
+.prev:hover,
+.next:hover {
+    background: #0055aa;
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+
+/* ------------------ FOOTER ------------------ */
+
+footer {
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+    background: #003366;
+    color: white;
+    font-size: 0.9rem;
+    position: sticky;
+    top: 100vh;
+}
+
+
+/* ======== LAYOUT GENERAL ======== */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+
+/* ======== SIDEBAR ======== */
+
+.sidebar {
+    width: 230px;
+    background: #1f3d7a;
+    padding: 25px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar a {
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    display: block;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.sidebar a:hover {
+    background: #294c97;
+}
+
+.sidebar a.active {
+    background: #3b63c4;
+}
+
+
+/* ======== CONTENIDO ======== */
+
+.contenido {
+    flex: 1;
+    padding: 40px;
+}
+
+.contenido h2 {
+    margin-bottom: 20px;
+    color: #222;
+    font-weight: bold;
+}
+
+
+/* ======== FORMULARIO ======== */
+
+.program-form {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+}
+
+.program-form label {
+    font-size: 15px;
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.program-form select {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.program-form button {
+    width: 100%;
+    padding: 12px;
+    background: #1f3d7a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.program-form button:hover {
+    background: #294c97;
+}
+
+
+/* ======== RESPONSIVE ======== */
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px 0;
+    }
+    .sidebar a {
+        padding: 10px;
+        text-align: center;
+        font-size: 14px;
+    }
+    .contenido {
+        padding: 20px;
+    }
+}
+
+
+/* ======== HEADER ICONS ======== */
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 25px;
+    background: #1f3d7a;
+    color: white;
+    justify-content: flex-end;
+}
+
+
+/* --- Notificaciones --- */
+
+.notificaciones {
+    position: relative;
+    cursor: pointer;
+}
+
+.icon-bell {
+    font-size: 22px;
+}
+
+.noti-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: red;
+    color: white;
+    font-size: 12px;
+    padding: 3px 6px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+
+/* --- Usuario Box --- */
+
+.usuario-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.usuario-box .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+}
+
+.usuario-nombre {
+    font-weight: 500;
+    font-size: 15px;
+}
+
+
+/* ======== CONTENIDO PRINCIPAL ======== */
+
+.container {
+    padding: 40px;
+}
+
+.titulo-pagina {
+    margin-bottom: 25px;
+    font-size: 24px;
+    color: #222;
+    font-weight: bold;
+}
+
+
+/* ======== TARJETAS DE CURSOS ======== */
+
+.cursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.curso-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.curso-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.curso-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.curso-card p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+
+/* --- Botón Entrar --- */
+
+.btn-entrar {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #1f3d7a;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.btn-entrar:hover {
+    background: #294c97;
+}
+
+
+/* ======== RESPONSIVE ======== */
+
+@media (max-width: 768px) {
+    .header-icons {
+        padding: 12px 15px;
+        gap: 15px;
+    }
+    .container {
+        padding: 25px;
+    }
+    .titulo-pagina {
+        font-size: 20px;
+    }
+}
+
+
+/* ===== FORMULARIO GENERAL ===== */
+
+form {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 32px;
+    margin: 20px auto;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    font-family: "Segoe UI", Arial, sans-serif;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+form:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ===== LABELS ===== */
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d2d2d;
+}
+
+
+/* ===== INPUTS Y SELECT ===== */
+
+form input,
+form select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 4px;
+    border: 1px solid #c7ccd4;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+
+/* Focus moderno */
+
+form input:focus,
+form select:focus {
+    border-color: #1f3d7a;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(31, 61, 122, 0.25);
+}
+
+
+/* ===== BOTÓN ===== */
+
+form button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: #1f3d7a;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease;
+}
+
+
+/* Hover */
+
+form button:hover {
+    background: #24488f;
+    transform: translateY(-2px);
+}
+
+
+/* Active */
+
+form button:active {
+    transform: translateY(0);
+}
+
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 480px) {
+    form {
+        padding: 24px;
+    }
+}
+
+.carousel {
+    width: 700px;
+    height: 300px;
+    margin: auto;
+    overflow: hidden;
+    position: relative;
+}
+
+
+/* Ocultar los radios */
+
+.carousel input {
+    display: none;
+}
+
+.slides {
+    display: flex;
+    width: 500%;
+    transition: transform 0.6s ease;
+}
+
+.item img {
+    width: 700px;
+    height: 300px;
+    object-fit: cover;
+}
+
+
+/* ===== MOVIMIENTO según radio seleccionado ===== */
+
+#slide1:checked~.slides {
+    transform: translateX(0);
+}
+
+#slide2:checked~.slides {
+    transform: translateX(-700px);
+}
+
+#slide3:checked~.slides {
+    transform: translateX(-1400px);
+}
+
+#slide4:checked~.slides {
+    transform: translateX(-2100px);
+}
+
+#slide5:checked~.slides {
+    transform: translateX(-2800px);
+}
+
+
+/* ===== Controles circulares ===== */
+
+.controls {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.controls label {
+    width: 14px;
+    height: 14px;
+    background: #bbb;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#slide1:checked~.controls label[for="slide1"],
+#slide2:checked~.controls label[for="slide2"],
+#slide3:checked~.controls label[for="slide3"],
+#slide4:checked~.controls label[for="slide4"],
+#slide5:checked~.controls label[for="slide5"] {
+    background: #1f3d7a;
+    transform: scale(1.2);
+}
+
+article {
+    margin: 5%;
+    padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: normal;
+    border: solid;
+}
